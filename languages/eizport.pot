@@ -2,17 +2,17 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-03T15:11:37+00:00\n"
 "Project-Id-Version: Eizport 1.2.0-dev\n"
 "Report-Msgid-Bugs-To: https://github.com/eizport/eizport/issues\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T23:31:21+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: eizport\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 msgid "Landing page"
 msgstr ""
@@ -616,7 +616,7 @@ msgid "Copies"
 msgstr ""
 
 #. Plugin Name of the plugin
-#: eizport.php
+#: eizport.php:3
 #: includes/abilities.php:50
 #: includes/admin-app.php:158
 #: includes/bundle-plugin.php:786
@@ -734,22 +734,22 @@ msgid "Clear saved defaults"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: eizport.php
+#: eizport.php:4
 msgid "https://eizport.github.io/"
 msgstr ""
 
 #. Description of the plugin
-#: eizport.php
+#: eizport.php:5
 msgid "Export and import WordPress content as .wxrz bundles: the WXR plus its media and content files, gzipped, optionally ready for WordPress Playground. Export several content types at once, each by filters or by selection, with settings."
 msgstr ""
 
 #. Author of the plugin
-#: eizport.php
+#: eizport.php:9
 msgid "eizport"
 msgstr ""
 
 #. Author URI of the plugin
-#: eizport.php
+#: eizport.php:10
 msgid "https://profiles.wordpress.org/eizport/"
 msgstr ""
 
@@ -1192,8 +1192,10 @@ msgstr ""
 msgid "Background color"
 msgstr ""
 
-#: includes/appearance.php:425
-msgid "Comment"
+#. translators: 1: a CSS rule's position, 2: how many rules there are.
+#: includes/appearance.php:424
+#, php-format
+msgid "Rule %1$d of %2$d"
 msgstr ""
 
 #. translators: 1: a CSS rule's position, 2: how many rules there are.
@@ -1202,10 +1204,8 @@ msgstr ""
 msgid "Rule %1$d of %2$d (the last)"
 msgstr ""
 
-#. translators: 1: a CSS rule's position, 2: how many rules there are.
-#: includes/appearance.php:427
-#, php-format
-msgid "Rule %1$d of %2$d"
+#: includes/appearance.php:431
+msgid "Comment"
 msgstr ""
 
 #: includes/bundle-plugin.php:91
@@ -1275,7 +1275,7 @@ msgstr ""
 
 #. translators: 1: file name, 2: size, 3: date.
 #: includes/bundle-plugin.php:106
-#: includes/bundle-plugin.php:664
+#: includes/bundle-plugin.php:663
 #, php-format
 msgid "The bundle: %1$s, %2$s, made %3$s."
 msgstr ""
@@ -1401,7 +1401,7 @@ msgid "Visit the site"
 msgstr ""
 
 #: includes/bundle-plugin.php:537
-#: includes/import.php:1202
+#: includes/import.php:1211
 msgid "Importer messages"
 msgstr ""
 
@@ -1546,27 +1546,27 @@ msgstr ""
 msgid "Global colors, fonts, layout and theme style (the Kit)"
 msgstr ""
 
-#: includes/compat/woocommerce.php:28
+#: includes/compat/woocommerce.php:29
 msgid "Shop page"
 msgstr ""
 
-#: includes/compat/woocommerce.php:29
+#: includes/compat/woocommerce.php:30
 msgid "Cart page"
 msgstr ""
 
-#: includes/compat/woocommerce.php:30
+#: includes/compat/woocommerce.php:31
 msgid "Checkout page"
 msgstr ""
 
-#: includes/compat/woocommerce.php:31
+#: includes/compat/woocommerce.php:32
 msgid "My account page"
 msgstr ""
 
-#: includes/compat/woocommerce.php:32
+#: includes/compat/woocommerce.php:33
 msgid "Terms and conditions page"
 msgstr ""
 
-#: includes/compat/woocommerce.php:282
+#: includes/compat/woocommerce.php:488
 msgid "WooCommerce pages: shop, cart, checkout, my account, terms"
 msgstr ""
 
@@ -1808,36 +1808,36 @@ msgstr ""
 msgid "Between \"head\" and \"tail\" comments with the file's name (%s)"
 msgstr ""
 
-#: includes/import.php:1108
+#: includes/import.php:1117
 msgid ".wxrz bundles, the .zip of a bundle exported as plugin and gzipped WXR files are accepted too: their attachment files come from the bundle."
 msgstr ""
 
-#: includes/import.php:1167
-#: includes/import.php:1211
+#: includes/import.php:1176
+#: includes/import.php:1220
 msgid "All importers"
 msgstr ""
 
-#: includes/import.php:1196
+#: includes/import.php:1205
 msgid "Choose file"
 msgstr ""
 
-#: includes/import.php:1197
+#: includes/import.php:1206
 msgid "Change file"
 msgstr ""
 
-#: includes/import.php:1199
+#: includes/import.php:1208
 msgid "Choose who the imported items belong to and whether their attachments come along."
 msgstr ""
 
-#: includes/import.php:1200
+#: includes/import.php:1209
 msgid "What was imported, and the importer’s messages."
 msgstr ""
 
-#: includes/import.php:1205
+#: includes/import.php:1214
 msgid "The file could not be imported."
 msgstr ""
 
-#: includes/import.php:1206
+#: includes/import.php:1215
 msgid "Choose another file"
 msgstr ""
 

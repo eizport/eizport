@@ -9,7 +9,7 @@ Support for another plugin is a **compatibility**: a file that uses only the pub
 
 | Plugin | Status | What to expect |
 | --- | --- | --- |
-| **WooCommerce** | Supported | Products, variations, orders and coupons as content types; shop, cart, checkout, my account and terms pages as linked settings; product galleries and category images; products shown by blocks suggested; product reviews in their own row; the product lookup table refreshed after an import |
+| **WooCommerce** | Supported | Products, variations, orders and coupons as content types; global product attributes with their terms, created on import; shop, cart, checkout, my account and terms pages as linked settings; product galleries and category images; products shown by blocks suggested; product reviews in their own row; the product lookup table refreshed after an import |
 | **Advanced Custom Fields (ACF)** | Supported (6.1 or later, free) | Its post types, taxonomies and field groups in its own export format, on their own row, imported before the content; fields that store IDs remapped; field groups and linked posts suggested; image and file fields as media used |
 | **Elementor** | Supported (free) | Site settings (the Kit) and templates on their own row; pages' designs as `.json` files; all of it through Elementor's own exporter and importer, with images, templates and links remapped; templates and site settings suggested; generated CSS rebuilt |
 
@@ -45,6 +45,8 @@ Using another plugin and want it supported? [Open an issue](https://github.com/e
 | `import_end` | Saves each imported product the way WooCommerce does and refreshes its row in `wc_product_meta_lookup` (prices, SKU, stock: what the shop's filters and sorting read) |
 | `eizport_suggested_items` | Products that blocks and `[products ids="…"]` show in the items chosen |
 | `export_wp` + `query` | Product reviews: only the ones chosen, when the export says which (`reviews`) |
+| `eizport_term_meta_xml` + `export_wp` | Each global product attribute's definition (name, type, sort order, archives) as the `_eizport_attribute` meta of its terms; with *All content*, the attributes' terms printed again to carry it |
+| `wp_import_terms` + `wp_import_posts` | Creates and registers the attributes the site lacks before the importer handles terms and posts, in any context (REST, wp-admin, WP-CLI), and drops that meta; an attribute the site has is kept |
 
 ## The Advanced Custom Fields compatibility
 
