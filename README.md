@@ -8,7 +8,7 @@
 **Requires at least:** 7.0  
 **Tested up to:** 7.1  
 **Requires PHP:** 7.4  
-**Stable tag:** 1.1.1  
+**Stable tag:** 1.1.2  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -191,6 +191,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 
 ## Upgrade Notice ##
 
+### 1.1.2 ###
+WooCommerce variable products can be bought after an import: their global attributes (Color, Size…) now go with the export and are created on the other site.
+
 ### 1.1.1 ###
 Tools → Import → WordPress no longer shows the importer unstyled for a moment while it loads.
 
@@ -204,6 +207,9 @@ Fixes "As plugin: allow importing again", which wasn't saved, and documents the 
 Initial release.
 
 ## Changelog ##
+
+### 1.1.2 ###
+* Fixed: WooCommerce: export the global product attributes with their terms and create them on import, so variable products can be bought on the other site.
 
 ### 1.1.1 ###
 * Fixed: Tools → Import → WordPress no longer shows the importer unstyled for a moment before its header and cards appear.
