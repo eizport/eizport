@@ -1,4 +1,0 @@
-Significance: patch
-Type: fix
-
-A Playground .zip opened with the Playground CLI goes to its landing page on the first visit, as on playground.wordpress.net (the CLI ignores it and opens the home page).

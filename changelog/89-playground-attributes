@@ -1,4 +1,0 @@
-Significance: patch
-Type: fix
-
-WooCommerce global attributes and their terms are no longer lost when a Playground .zip is imported: the import creates them there too.
