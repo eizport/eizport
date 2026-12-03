@@ -46,14 +46,11 @@ function register() {
 	add_filter( 'eizport_denied_options', __NAMESPACE__ . '\denied_options' );
 	add_filter( 'eizport_media_used', __NAMESPACE__ . '\media_used', 10, 2 );
 	add_filter( 'eizport_term_media', __NAMESPACE__ . '\term_media' );
-	add_action( 'import_end', __NAMESPACE__ . '\refresh_imported_products', 20 );
 	add_filter( 'eizport_suggested_items', __NAMESPACE__ . '\suggested_products', 10, 2 );
 	add_action( 'export_wp', __NAMESPACE__ . '\reviews_to_export' );
 	add_filter( 'eizport_term_meta_xml', __NAMESPACE__ . '\attribute_meta_xml', 10, 2 );
 	add_action( 'export_wp', __NAMESPACE__ . '\attribute_terms_to_export' );
-	// Before the importer handles terms and posts, and before WooCommerce's own registration (wp_import_posts, 100), which runs only in wp-admin and WP-CLI.
-	add_filter( 'wp_import_terms', __NAMESPACE__ . '\attributes_from_terms', 5 );
-	add_filter( 'wp_import_posts', __NAMESPACE__ . '\attributes_from_posts', 5 );
+	// The import's hooks (attributes, products saved) are in import-woocommerce.php, also in a Playground .zip.
 }
 
 /**
@@ -147,113 +144,37 @@ function attribute_terms_to_export( $args ) {
 }
 
 /**
- * `wp_import_terms`: creates the global attributes the terms belong to that
- * this site lacks, from the definition they carry (or from the taxonomy's
- * name, for a file without it), and drops that meta.
+ * `wp_import_terms`: creates the global attributes the terms belong to
+ * (eizport_wc_attributes_from_terms(), in import-woocommerce.php).
  *
  * @param array $terms Terms from the WXR.
  * @return array
  */
 function attributes_from_terms( $terms ) {
-	if ( ! is_array( $terms ) ) {
-		return $terms;
-	}
-	$definitions = array();
-	foreach ( $terms as $index => $term ) {
-		$taxonomy = (string) ( $term['term_taxonomy'] ?? '' );
-		if ( ! is_attribute_taxonomy( $taxonomy ) ) {
-			continue;
-		}
-		$definitions[ $taxonomy ] = $definitions[ $taxonomy ] ?? array();
-		$meta                     = array();
-		foreach ( (array) ( $term['termmeta'] ?? array() ) as $row ) {
-			if ( ATTRIBUTE_META === ( $row['key'] ?? '' ) ) {
-				$decoded                  = json_decode( (string) ( $row['value'] ?? '' ), true );
-				$definitions[ $taxonomy ] = is_array( $decoded ) ? $decoded : $definitions[ $taxonomy ];
-			} else {
-				$meta[] = $row;
-			}
-		}
-		$terms[ $index ]['termmeta'] = $meta;
-	}
-	foreach ( $definitions as $taxonomy => $definition ) {
-		ensure_attribute( $taxonomy, $definition );
-	}
-
-	return $terms;
+	return \eizport_wc_attributes_from_terms( $terms );
 }
 
 /**
  * `wp_import_posts`: creates the global attributes the products' terms
- * belong to that are still missing (a file that only names them on its
- * items), from the taxonomy's name.
+ * belong to (eizport_wc_attributes_from_posts()).
  *
  * @param array $posts Posts from the WXR.
  * @return array
  */
 function attributes_from_posts( $posts ) {
-	foreach ( is_array( $posts ) ? $posts : array() as $post ) {
-		foreach ( (array) ( $post['terms'] ?? array() ) as $term ) {
-			if ( is_attribute_taxonomy( (string) ( $term['domain'] ?? '' ) ) ) {
-				ensure_attribute( (string) $term['domain'] );
-			}
-		}
-	}
-
-	return $posts;
+	return \eizport_wc_attributes_from_posts( $posts );
 }
 
 /**
  * Makes a global attribute exist and its taxonomy registered for this
- * request (WooCommerce registers them on `init`). One this site already has
- * (same slug) is kept as it is.
+ * request (eizport_wc_ensure_attribute()).
  *
  * @param string $taxonomy   Attribute taxonomy (pa_*).
- * @param array  $definition `name`, `type`, `order_by`, `has_archives`, as attribute_definition() gives them.
+ * @param array  $definition `name`, `type`, `order_by`, `has_archives`.
  * @return bool Whether the taxonomy exists now.
  */
 function ensure_attribute( $taxonomy, $definition = array() ) {
-	if ( ! is_attribute_taxonomy( $taxonomy ) || ! function_exists( 'wc_create_attribute' ) ) {
-		return false;
-	}
-	if ( taxonomy_exists( $taxonomy ) ) {
-		return true;
-	}
-	$slug = wc_attribute_taxonomy_slug( $taxonomy );
-	if ( ! wc_attribute_taxonomy_id_by_name( $taxonomy ) ) {
-		$type     = (string) ( $definition['type'] ?? '' );
-		$order_by = (string) ( $definition['order_by'] ?? '' );
-		$name     = sanitize_text_field( (string) ( $definition['name'] ?? '' ) );
-		$created  = wc_create_attribute(
-			array(
-				'name'         => '' !== $name ? $name : $slug,
-				'slug'         => $slug,
-				'type'         => array_key_exists( $type, wc_get_attribute_types() ) ? $type : 'select',
-				'order_by'     => in_array( $order_by, array( 'menu_order', 'name', 'name_num', 'id' ), true ) ? $order_by : 'menu_order',
-				'has_archives' => ! empty( $definition['has_archives'] ),
-			)
-		);
-		if ( is_wp_error( $created ) ) {
-			return false;
-		}
-	}
-
-	// As WooCommerce registers them (WC_Post_Types::register_taxonomies()), enough for the import.
-	// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce's hooks.
-	$objects = apply_filters( 'woocommerce_taxonomy_objects_' . $taxonomy, array( 'product' ) );
-	$args    = apply_filters(
-		'woocommerce_taxonomy_args_' . $taxonomy,
-		array(
-			'hierarchical' => true,
-			'show_ui'      => false,
-			'query_var'    => true,
-			'rewrite'      => false,
-		)
-	);
-	// phpcs:enable
-	register_taxonomy( $taxonomy, $objects, $args );
-
-	return taxonomy_exists( $taxonomy );
+	return \eizport_wc_ensure_attribute( $taxonomy, $definition );
 }
 
 /**
@@ -425,42 +346,14 @@ function term_media( $keys ) {
 }
 
 /**
- * When an import ends, saves each imported product (and variation) the way
- * WooCommerce does, which fills its lookup table (wc_product_meta_lookup)
- * and clears its transients: the importer inserts posts directly.
+ * When an import ends, saves each imported product the way WooCommerce does
+ * (eizport_wc_refresh_imported_products()).
  *
  * @param array|null $posts Old post ID => new (default: the importer's).
  * @return int How many products were saved.
  */
 function refresh_imported_products( $posts = null ) {
-	$importer = $GLOBALS['wp_import'] ?? null;
-	$posts    = is_array( $posts ) ? $posts : ( is_object( $importer ) ? (array) $importer->processed_posts : array() );
-	if ( ! function_exists( 'wc_get_product' ) ) {
-		return 0;
-	}
-	$saved = 0;
-	$store = \WC_Data_Store::load( 'product' );
-	// WooCommerce 10.8+ refreshes a row on request; save() alone only does when a lookup prop changed.
-	$refresh = method_exists( $store->get_current_class_name(), 'refresh_product_lookup_table' ); // The store forwards calls to this class.
-	foreach ( array_unique( array_map( 'intval', $posts ) ) as $id ) {
-		if ( ! in_array( get_post_type( $id ), array( 'product', 'product_variation' ), true ) ) {
-			continue;
-		}
-		$product = wc_get_product( $id );
-		if ( $product ) {
-			$product->save();
-			if ( $refresh ) {
-				$store->refresh_product_lookup_table( $id );
-			}
-			++$saved;
-		}
-	}
-	if ( $saved && ! $refresh && function_exists( 'wc_update_product_lookup_tables' ) ) {
-		// Older WooCommerce: rebuild the tables in the background.
-		wc_update_product_lookup_tables();
-	}
-
-	return $saved;
+	return \eizport_wc_refresh_imported_products( $posts );
 }
 
 /**

@@ -17,7 +17,7 @@ The local store sells a T-shirt as a variable product: the global attributes **C
 - The product and every variation, with their prices, SKUs, stock and images.
 - The terms of each global attribute the products use (*Red*, *Blue*, *Small*, *Large*), with each attribute's definition: its name (*Color*), type, default sort order and whether it has archives.
 
-On staging, the attributes the site lacks are created before the terms and the products are imported, however the import runs. The product page offers the options again, and each combination adds its variation to the cart.
+On staging, the attributes the site lacks are created before the terms and the products are imported, however the import runs — a Playground .zip too, where Eizport isn't installed. The product page offers the options again, and each combination adds its variation to the cart.
 
 ## What it doesn't
 
