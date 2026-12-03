@@ -64,8 +64,9 @@ if ( ! function_exists( 'eizport_restore_previews' ) ) {
 			}
 			$local = '' !== $from && 0 === strpos( $remote, $from ) ? $to . substr( $remote, strlen( $from ) ) : $remote;
 			if ( ! isset( $fetched[ $remote ] ) ) {
-				// Never over a file this site has.
-				$local              = wp_unique_filename( $dir, sanitize_file_name( $local ) );
+				// Never over a file this site has (wp_unique_filename() alone renames every "-150x150" name).
+				$local              = sanitize_file_name( $local );
+				$local              = file_exists( $dir . '/' . $local ) ? wp_unique_filename( $dir, $local ) : $local;
 				$info               = eizport_fetch_preview( dirname( $url ) . '/' . $remote, $dir . '/' . $local );
 				$fetched[ $remote ] = $info ? array( $local, $info ) : false;
 			}
