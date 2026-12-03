@@ -41,6 +41,7 @@ Captured by scripts, never by hand, on two WordPress Studio sites made for it (n
 npm run demo-sites                 # creates/refreshes eizport-demo (Eiz Coffee) and eizport-demo-target (empty)
 npm run screenshots                # all screenshots → src/assets/screenshots/*.webp + .wordpress-org/screenshot-N.png
 npm run screenshots -- --changed   # only those whose plugin files changed since they were captured
+npm run screenshots -- --locale br=<eizport-ptb>   # a language's → <repo>/assets/screenshots/ + <repo>/wordpress-org/screenshot-N-pt_BR.png
 npm run video                      # the demo video → public/video/demo.* and video/out/ (for YouTube)
 ```
 

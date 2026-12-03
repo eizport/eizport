@@ -9,8 +9,10 @@ name: WordPress.org assets
 # the action also sends to SVN is the released one — trunk's describes what
 # isn't out yet — with .wordpress-org/blueprints/ and the banners from
 # trunk: the Live Preview installs the directory's version, whichever it is,
-# and the banners (banner-*-pt_BR.png per language) don't change with it. Nothing but the
-# readme and the assets goes to SVN (IGNORE_OTHER_FILES).
+# and the banners don't change with it. Each language's banners and
+# screenshots (…-pt_BR.png) come from its translation repository's `site`
+# branch (wordpress-org/). Nothing but the readme and the assets goes to SVN
+# (IGNORE_OTHER_FILES).
 
 on:
   workflow_dispatch:
@@ -29,6 +31,25 @@ jobs:
 
       - name: The Live Preview's blueprint and the banners from trunk
         run: git checkout origin/trunk -- .wordpress-org/blueprints ':(glob).wordpress-org/banner-*.png'
+
+      # Each language's own banners and screenshots (banner-…-pt_BR.png,
+      # screenshot-N-pt_BR.png) live in its translation repository
+      # (site/translations.json), in wordpress-org/ on its `site` branch (the
+      # released translation): translated files never live in this repository.
+      # The deploy deletes from SVN what isn't in .wordpress-org/, so a
+      # language without them stops the deploy instead of removing them.
+      - name: The WordPress.org files of each language
+        run: |
+          for repo in $(jq -r '.locales[].repo' site/translations.json); do
+            dir="$RUNNER_TEMP/$repo"
+            git clone --quiet --depth 1 --branch site "https://github.com/$repo.git" "$dir"
+            if ! ls "$dir"/wordpress-org/*.png > /dev/null 2>&1; then
+              echo "::error::$repo has no wordpress-org/*.png on its site branch."
+              exit 1
+            fi
+            cp "$dir"/wordpress-org/*.png .wordpress-org/
+          done
+          ls .wordpress-org
 
       - name: WordPress.org plugin assets
         uses: 10up/action-wordpress-plugin-asset-update@stable

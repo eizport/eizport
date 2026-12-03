@@ -68,6 +68,10 @@ Export navigation menus: classic menus with their theme locations, and block nav
    branch (features don't recapture them: they all touch the same screens).
    From `site/`: `npm run demo-sites`, `npm run screenshots` (and
    `-- --locale br=<eizport-ptb>`), `npm run video` when the scenes changed.
+   A language's WordPress.org screenshots and banners (`…-pt_BR.png`) are
+   written to its repository's `wordpress-org/`, never here: the deploys
+   (`release.yml`, `wporg-assets.yml`) copy them from its `site` branch, and
+   stop when a language has none.
    A feature PR only updates the docs and `src/data/screenshots.ts` when a
    screen shows something new.
    Screenshots live in git (small; the site and the WordPress.org assets

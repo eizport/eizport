@@ -6,7 +6,8 @@
  * banners (../.wordpress-org/). Run with `npm run brand`; the outputs are
  * committed. `npm run brand -- --locale br=<its repository>` writes only the
  * banners in that language (banner-772x250-pt_BR.png…), which WordPress.org
- * shows on its localized directory.
+ * shows on its localized directory, into that repository's wordpress-org/:
+ * the deploy workflows take them from its `site` branch.
  */
 import { readFileSync } from 'node:fs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -18,7 +19,7 @@ import sharp from 'sharp';
 const root = new URL( '../', import.meta.url );
 const path = ( relative ) => fileURLToPath( new URL( relative, root ) );
 
-// --locale <code>=<its repository>: only the WordPress.org banners in that language (banner-…-pt_BR.png), their line from its strings.json (brand.banner).
+// --locale <code>=<its repository>: only the WordPress.org banners in that language (banner-…-pt_BR.png), their line from its strings.json (brand.banner), written to its wordpress-org/.
 const args = process.argv.slice( 2 );
 const localeArg = args.includes( '--locale' ) ? args[ args.indexOf( '--locale' ) + 1 ] : '';
 const [ localeCode, localeRepo ] = localeArg ? localeArg.split( '=' ) : [];
@@ -156,10 +157,11 @@ const card = ( width, height, tagline ) => {
 };
 
 if ( locale ) {
+	await mkdir( resolve( localeRepo, 'wordpress-org' ), { recursive: true } );
 	for ( const [ width, height ] of [ [ 772, 250 ], [ 1544, 500 ] ] ) {
-		await png( card( width, height, banner ), width, height, `../.wordpress-org/banner-${ width }x${ height }-${ locale.wp }.png` );
+		await png( card( width, height, banner ), width, height, resolve( localeRepo, `wordpress-org/banner-${ width }x${ height }-${ locale.wp }.png` ) );
 	}
-	console.log( `WordPress.org banners in ${ locale.wp } written.` );
+	console.log( `WordPress.org banners in ${ locale.wp } written to ${ resolve( localeRepo, 'wordpress-org' ) }.` );
 	process.exit( 0 );
 }
 
