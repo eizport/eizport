@@ -176,6 +176,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 
 == Upgrade Notice ==
 
+= 1.1.4 =
+Playground .zip: WooCommerce global attributes and their terms are kept on import, and the Playground CLI opens the landing page.
+
 = 1.1.3 =
 A PDF used as a featured or product image keeps its preview after an export, in WordPress Playground and on hosts without Ghostscript too.
 
