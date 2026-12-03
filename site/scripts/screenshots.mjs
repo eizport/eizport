@@ -208,10 +208,12 @@ for ( const shot of pick ) {
 	await sharp( png ).webp( { quality: 92 } ).toFile( `${ outDir }/${ shot.id }.webp` );
 	afterShot.splice( 0 ).forEach( ( cleanup ) => cleanup() );
 	// The capture log is the English screenshots'; WordPress.org shows a language's own
-	// screenshots on its localized directory (screenshot-N-pt_BR.png), the others English ones.
+	// screenshots on its localized directory (screenshot-N-pt_BR.png), the others English ones:
+	// they go to the language's repository (wordpress-org/), whose `site` branch the deploys read.
 	if ( locale ) {
 		if ( shot.wporg ) {
-			await sharp( png ).resize( { width: 1440 } ).png( { compressionLevel: 9 } ).toFile( new URL( `.wordpress-org/screenshot-${ shot.wporg.number }-${ locale.wp }.png`, plugin ).pathname );
+			mkdirSync( resolve( localeRepo, 'wordpress-org' ), { recursive: true } );
+			await sharp( png ).resize( { width: 1440 } ).png( { compressionLevel: 9 } ).toFile( resolve( localeRepo, `wordpress-org/screenshot-${ shot.wporg.number }-${ locale.wp }.png` ) );
 		}
 		await page.context().close();
 		console.log( `✓ ${ shot.id } (${ locale.code })` );
