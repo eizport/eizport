@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+A PDF used as a featured image keeps its preview: exports carry the image WordPress made of it, and imports put it back on sites that cannot make it (Playground, hosts without Ghostscript).
