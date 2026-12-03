@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+WooCommerce: export the global product attributes with their terms and create them on import, so variable products can be bought on the other site.

@@ -84,8 +84,20 @@ add_filter( 'eizport_term_media', function ( array $keys ) {
 
 Pair it with [`eizport_media_used`](#eizport_media_used), which adds the attachments to the export.
 
-## eizport_updated_from_import
+## eizport_term_meta_xml
 
+Extra `<wp:termmeta>` entries for a term the export prints in full (chosen types), as XML written with core's `wxr_cdata()`: what a plugin needs to rebuild the term on import. The WooCommerce compatibility adds each global attribute's definition to its terms (`_eizport_attribute`), and reads and drops it on `wp_import_terms`.
+
+```php
+add_filter( 'eizport_term_meta_xml', function ( string $xml, WP_Term $term ) {
+	if ( 'portfolio_type' === $term->taxonomy ) {
+		$xml .= "\t\t<wp:termmeta>\n\t\t\t<wp:meta_key>" . wxr_cdata( '_my_extra' ) . "</wp:meta_key>\n\t\t\t<wp:meta_value>" . wxr_cdata( 'value' ) . "</wp:meta_value>\n\t\t</wp:termmeta>\n";
+	}
+	return $xml;
+}, 10, 2 );
+```
+
+## eizport_updated_from_import
 Fires after an existing post was updated from an imported item, with *Update existing* on. Use it to update what a plugin keeps elsewhere.
 
 ```php
