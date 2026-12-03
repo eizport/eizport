@@ -420,11 +420,16 @@ function items( $row ) {
 			$seen[ $key ] = ( $seen[ $key ] ?? 0 ) + 1;
 			$key         .= $seen[ $key ] > 1 ? '-' . $seen[ $key ] : '';
 			$selector     = trim( (string) preg_replace( '#/\*.*?\*/#s', '', (string) strtok( $rule, '{' ) ) );
-			$items[]      = array(
+			/* translators: 1: a CSS rule's position, 2: how many rules there are. */
+			$details = sprintf( __( 'Rule %1$d of %2$d', 'eizport' ), $index + 1, $total );
+			if ( $index + 1 === $total && $total > 1 ) {
+				/* translators: 1: a CSS rule's position, 2: how many rules there are. */
+				$details = sprintf( __( 'Rule %1$d of %2$d (the last)', 'eizport' ), $index + 1, $total );
+			}
+			$items[] = array(
 				'key'     => $key,
 				'label'   => '' !== $selector ? wp_html_excerpt( $selector, 80, '…' ) : __( 'Comment', 'eizport' ),
-				/* translators: 1: a CSS rule's position, 2: how many rules there are. */
-				'details' => $index + 1 === $total && $total > 1 ? sprintf( __( 'Rule %1$d of %2$d (the last)', 'eizport' ), $index + 1, $total ) : sprintf( __( 'Rule %1$d of %2$d', 'eizport' ), $index + 1, $total ),
+				'details' => $details,
 				'preview' => array(
 					'type'  => 'code',
 					'value' => $rule,

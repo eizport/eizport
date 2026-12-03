@@ -142,6 +142,15 @@ function xml( $terms ) {
 				wxr_term_name( $term );
 				wxr_term_description( $term );
 				wxr_term_meta( $term );
+				/**
+				 * Filters the extra <wp:termmeta> entries a term carries, as
+				 * XML printed by core's wxr_cdata(): what another plugin needs
+				 * to rebuild it on import (a WooCommerce attribute's definition).
+				 *
+				 * @param string   $xml  XML. Default empty.
+				 * @param \WP_Term $term Term.
+				 */
+				echo (string) apply_filters( 'eizport_term_meta_xml', '', $term ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- XML printed by core's wxr_*() helpers.
 				echo "\n\t</wp:term>\n";
 			}
 		}

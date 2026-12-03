@@ -34,9 +34,11 @@ common=( --slug=eizport --domain=eizport --skip-audit )
 	--merge="$tmp/js.pot" \
 	--headers='{"Report-Msgid-Bugs-To":"https://github.com/eizport/eizport/issues"}' > /dev/null
 
-# The strings and their comments, without what changes on every run.
+# The strings and their comments, without what changes on every run; the
+# header lines sorted, as WP-CLI versions write them in different orders.
 normalize() {
-	grep -v -e '^#: ' -e '^"Project-Id-Version: ' -e '^"POT-Creation-Date: ' -e '^"X-Generator: ' "$1" || true
+	grep -v -e '^#: ' -e '^"Project-Id-Version: ' -e '^"POT-Creation-Date: ' -e '^"X-Generator: ' "$1" |
+		awk 'BEGIN { header = 1 } header && /^"/ { lines[++n] = $0; next } header && n { header = 0; cmd = "sort"; for ( i = 1; i <= n; i++ ) print lines[i] | cmd; close( cmd ) } { print }' || true
 }
 
 if [ "${1:-}" = "--check" ]; then

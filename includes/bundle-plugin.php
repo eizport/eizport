@@ -658,13 +658,13 @@ function render( $plugin_file ) {
 							$name  = (string) preg_replace( '/-[a-z0-9]{16}(?=[.\/]|$)/', '', $shown ); // Without the random part of its name.
 							$size  = size_format( is_dir( $bundle ) ? array_sum( array_map( 'filesize', \Eizport\Folder\entries( $bundle ) ) ) : (int) filesize( $bundle ) );
 							$date  = wp_date( get_option( 'date_format' ), (int) filemtime( $bundle ) );
-							echo esc_html(
-								empty( $holds['made'] )
-									/* translators: 1: file name, 2: size, 3: date. */
-									? sprintf( __( 'The bundle: %1$s, %2$s, made %3$s.', 'eizport' ), $name, $size, $date )
-									/* translators: 1: file name, 2: size, 3: date, 4: Eizport version. */
-									: sprintf( __( 'The bundle: %1$s, %2$s, made %3$s with Eizport %4$s.', 'eizport' ), $name, $size, $date, $holds['made'] )
-							);
+							if ( empty( $holds['made'] ) ) {
+								/* translators: 1: file name, 2: size, 3: date. */
+								echo esc_html( sprintf( __( 'The bundle: %1$s, %2$s, made %3$s.', 'eizport' ), $name, $size, $date ) );
+							} else {
+								/* translators: 1: file name, 2: size, 3: date, 4: Eizport version. */
+								echo esc_html( sprintf( __( 'The bundle: %1$s, %2$s, made %3$s with Eizport %4$s.', 'eizport' ), $name, $size, $date, $holds['made'] ) );
+							}
 							?>
 						<?php endif; ?>
 					</li>
