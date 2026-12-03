@@ -532,9 +532,54 @@ function media_files( $wxr ) {
 			'entry' => $entry,
 			'path'  => $path,
 		);
+		$files        += preview_files( $url, $path, $entry );
 	}
 
 	return $files;
+}
+
+/**
+ * The preview images WordPress made of an attachment that isn't an image (a
+ * PDF's first page, with Imagick and Ghostscript: file-pdf.jpg and its
+ * sizes, in its metadata's `sizes`), keyed by URL like media_files(). The
+ * other site may not be able to make them again (Playground, hosts without
+ * Ghostscript): import-previews.php puts them back. Images get their sizes
+ * made again from the original.
+ *
+ * @param string $url   Attachment URL.
+ * @param string $path  Its file.
+ * @param string $entry Its entry in the bundle.
+ * @return array<string, array{entry: string, path: string}>
+ */
+function preview_files( $url, $path, $entry ) {
+	$type = (string) wp_check_filetype( $path )['type'];
+	if ( '' === $type || 0 === strpos( $type, 'image/' ) ) {
+		return array();
+	}
+	$id   = attachment_url_to_postid( $url );
+	$meta = $id ? wp_get_attachment_metadata( $id ) : false;
+	$dir  = dirname( $path );
+	$out  = array();
+	foreach ( is_array( $meta ) && is_array( $meta['sizes'] ?? null ) ? $meta['sizes'] : array() as $size ) {
+		$file = is_array( $size ) ? (string) ( $size['file'] ?? '' ) : '';
+		if ( '' === $file || wp_basename( $file ) !== $file || 0 !== strpos( (string) wp_check_filetype( $file )['type'], 'image/' ) ) {
+			continue;
+		}
+		$real = realpath( $dir . '/' . $file );
+		if ( ! $real || dirname( $real ) !== realpath( $dir ) || ! is_readable( $real ) || ! is_file( $real ) ) {
+			continue;
+		}
+		$name = dirname( $entry ) . '/' . $file;
+		if ( false === Tar\header_block( $name, 0, 0 ) ) {
+			continue;
+		}
+		$out[ dirname( $url ) . '/' . $file ] = array(
+			'entry' => $name,
+			'path'  => $real,
+		);
+	}
+
+	return $out;
 }
 
 /*
