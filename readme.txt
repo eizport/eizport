@@ -176,6 +176,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 
 == Upgrade Notice ==
 
+= 1.1.2 =
+WooCommerce variable products can be bought after an import: their global attributes (Color, Size…) now go with the export and are created on the other site.
+
 = 1.1.1 =
 Tools → Import → WordPress no longer shows the importer unstyled for a moment while it loads.
 
