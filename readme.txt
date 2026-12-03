@@ -5,7 +5,7 @@ Tags: export, import, wxr, migration, media
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,9 @@ Fixes "As plugin: allow importing again", which wasn't saved, and documents the 
 Initial release.
 
 == Changelog ==
+
+= 1.1.3 =
+* Fixed: A PDF used as a featured image keeps its preview: exports carry the image WordPress made of it, and imports put it back on sites that cannot make it (Playground, hosts without Ghostscript).
 
 = 1.1.2 =
 * Fixed: WooCommerce: export the global product attributes with their terms and create them on import, so variable products can be bought on the other site.
