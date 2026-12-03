@@ -8,7 +8,7 @@
 **Requires at least:** 7.0  
 **Tested up to:** 7.1  
 **Requires PHP:** 7.4  
-**Stable tag:** 1.1.3  
+**Stable tag:** 1.1.4  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -191,6 +191,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 
 ## Upgrade Notice ##
 
+### 1.1.4 ###
+Playground .zip: WooCommerce global attributes and their terms are kept on import, and the Playground CLI opens the landing page.
+
 ### 1.1.3 ###
 A PDF used as a featured or product image keeps its preview after an export, in WordPress Playground and on hosts without Ghostscript too.
 
@@ -210,6 +213,10 @@ Fixes "As plugin: allow importing again", which wasn't saved, and documents the 
 Initial release.
 
 ## Changelog ##
+
+### 1.1.4 ###
+* Fixed: A Playground .zip opened with the Playground CLI goes to its landing page on the first visit, as on playground.wordpress.net (the CLI ignores it and opens the home page).
+* Fixed: WooCommerce global attributes and their terms are no longer lost when a Playground .zip is imported: the import creates them there too.
 
 ### 1.1.3 ###
 * Fixed: A PDF used as a featured image keeps its preview: exports carry the image WordPress made of it, and imports put it back on sites that cannot make it (Playground, hosts without Ghostscript).
