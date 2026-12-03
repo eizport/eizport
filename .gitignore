@@ -10,3 +10,7 @@
 /languages/*.mo
 /languages/*.json
 /languages/*.l10n.php
+
+# A language's WordPress.org banners and screenshots (…-pt_BR.png) live in its translation repository (wordpress-org/); the deploys copy them in.
+/.wordpress-org/*-[a-z][a-z]_[A-Z][A-Z].png
+/.wordpress-org/*-[a-z][a-z][a-z]_[A-Z][A-Z].png
