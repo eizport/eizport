@@ -90,6 +90,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # The deploy makes the SVN assets/ match .wordpress-org/, deleting what
+      # isn't there. A release branch is cut before later banners (per
+      # language, banner-*-pt_BR.png) and blueprint changes reach trunk: take
+      # them from trunk, as wporg-assets.yml does, so a release never removes
+      # them (1.1.2 did).
+      - name: The Live Preview's blueprint and the banners from trunk
+        run: git checkout origin/trunk -- .wordpress-org/blueprints ':(glob).wordpress-org/banner-*.png'
 
       - uses: actions/setup-node@v5
         with:
