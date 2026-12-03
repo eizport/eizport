@@ -42,11 +42,11 @@ Using another plugin and want it supported? [Open an issue](https://github.com/e
 | `eizport_denied_options` | `woocommerce_version`, `woocommerce_db_version` |
 | `eizport_media_used` | Product and variation galleries (`_product_image_gallery`), and the images of the products' categories |
 | `eizport_term_media` | Product categories' `thumbnail_id`, mapped to the imported image |
-| `import_end` | Saves each imported product the way WooCommerce does and refreshes its row in `wc_product_meta_lookup` (prices, SKU, stock: what the shop's filters and sorting read) |
+| `import_end` | Saves each imported product the way WooCommerce does and refreshes its row in `wc_product_meta_lookup` (prices, SKU, stock: what the shop's filters and sorting read); in a Playground .zip too |
 | `eizport_suggested_items` | Products that blocks and `[products ids="…"]` show in the items chosen |
 | `export_wp` + `query` | Product reviews: only the ones chosen, when the export says which (`reviews`) |
 | `eizport_term_meta_xml` + `export_wp` | Each global product attribute's definition (name, type, sort order, archives) as the `_eizport_attribute` meta of its terms; with *All content*, the attributes' terms printed again to carry it |
-| `wp_import_terms` + `wp_import_posts` | Creates and registers the attributes the site lacks before the importer handles terms and posts, in any context (REST, wp-admin, WP-CLI), and drops that meta; an attribute the site has is kept |
+| `wp_import_terms` + `wp_import_posts` | Creates and registers the attributes the site lacks before the importer handles terms and posts, in any context (REST, wp-admin, WP-CLI, a Playground .zip, where WooCommerce registers none), and drops that meta; an attribute the site has is kept |
 
 ## The Advanced Custom Fields compatibility
 

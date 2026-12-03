@@ -42,6 +42,7 @@ require_once __DIR__ . '/includes/import-templates.php';
 require_once __DIR__ . '/includes/import-blocks.php';
 require_once __DIR__ . '/includes/import-links.php';
 require_once __DIR__ . '/includes/import-previews.php';
+require_once __DIR__ . '/includes/import-woocommerce.php';
 require_once __DIR__ . '/includes/import-advanced-custom-fields.php';
 require_once __DIR__ . '/includes/import-elementor.php';
 require_once __DIR__ . '/includes/appearance.php';
