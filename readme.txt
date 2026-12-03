@@ -176,6 +176,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 
 == Upgrade Notice ==
 
+= 1.1.3 =
+A PDF used as a featured or product image keeps its preview after an export, in WordPress Playground and on hosts without Ghostscript too.
+
 = 1.1.2 =
 WooCommerce variable products can be bought after an import: their global attributes (Color, Size…) now go with the export and are created on the other site.
 
