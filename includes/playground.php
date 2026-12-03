@@ -61,6 +61,13 @@ const CONTENT_FOLDER = \Eizport\Bundle\CONTENT_FOLDER;
 const OPTIONS_PLUGIN = '/wordpress/wp-content/mu-plugins/eizport-options.php';
 
 /**
+ * The must-use plugin that opens the landing page on the first visit to the
+ * home page (includes/playground-landing.php), where the Playground CLI
+ * ignores landingPage. It stays.
+ */
+const LANDING_PLUGIN = '/wordpress/wp-content/mu-plugins/eizport-landing.php';
+
+/**
  * Folder of the must-use plugins, in the .zip and in Playground.
  */
 const MU_FOLDER = 'mu-plugins';
@@ -535,7 +542,38 @@ function blueprint( $wxr_name, $themes = array(), $plugins = array(), $files = a
 	 * @param array  $blueprint Blueprint.
 	 * @param string $wxr_name  Name of the WXR inside the .zip.
 	 */
-	return apply_filters( 'eizport_playground_blueprint', $blueprint, $wxr_name );
+	$blueprint = apply_filters( 'eizport_playground_blueprint', $blueprint, $wxr_name );
+
+	// The landing page as filtered: the Playground CLI opens the home page instead.
+	$landing = is_array( $blueprint ) ? landing_plugin_code( (string) ( $blueprint['landingPage'] ?? '/' ) ) : '';
+	if ( '' !== $landing ) {
+		$blueprint['steps']   = (array) ( $blueprint['steps'] ?? array() );
+		$blueprint['steps'][] = array(
+			'step' => 'writeFile',
+			'path' => LANDING_PLUGIN,
+			'data' => $landing,
+		);
+	}
+
+	return $blueprint;
+}
+
+/**
+ * Code of the must-use plugin that sends the first visit to the home page
+ * to the landing page (includes/playground-landing.php), or none when the
+ * landing page is the home page or isn't a path of the site.
+ *
+ * @param string $landing Landing page path.
+ * @return string
+ */
+function landing_plugin_code( $landing ) {
+	$landing = (string) $landing;
+	if ( '' === trim( $landing, '/' ) || '/' !== substr( $landing, 0, 1 ) || 0 === strpos( $landing, '//' ) || preg_match( '/[\\\\\s]/', $landing ) ) {
+		return '';
+	}
+	$code = (string) file_get_contents( __DIR__ . '/playground-landing.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+	return str_replace( "\$landing = '/'; // Placeholder: the landing path.", '$landing = ' . var_export( $landing, true ) . ';', $code ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export -- a PHP literal.
 }
 
 /**
