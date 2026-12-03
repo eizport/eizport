@@ -13,6 +13,8 @@ With the **Playground** format, the export is a `.zip` ready for [WordPress Play
 npx @wp-playground/cli@latest server --blueprint=./site.zip
 ```
 
+Keep the terminal open while you use the site, and open the address it prints (`http://127.0.0.1:9400`): you're logged in as the administrator, and the first visit goes to the [landing page](#landing-page).
+
 Or open its link on playground.wordpress.net (new screen: the **Open in Playground** action in [Copies](../../settings/copies/); classic screen: *Keep a copy to open by link*). The copy is served with the CORS headers Playground needs.
 
 **Even from a local server.** Playground runs in your browser, so a copy made on WordPress Studio or any `localhost` site opens on playground.wordpress.net without uploading it anywhere — the browser fetches it from your machine (the link works on your computer only).
@@ -24,6 +26,8 @@ Or open its link on playground.wordpress.net (new screen: the **Open in Playgrou
 ### Landing page
 
 Where Playground opens once the site is ready — **Home page** (the default), **Dashboard**, **A page** of this site, or **A path** (`/shop/`). A page goes in the blueprint as a relative path, `/?pagename=<its path>`, so it opens the same page whatever ID it gets in Playground. (Without it, Playground itself would open the dashboard.)
+
+The Playground CLI ignores the landing page and opens the home page: when it isn't the home page, the copy installs a small must-use plugin, `eizport-landing.php`, that sends the first visit to the home page there — once per browser, so the home page opens normally afterwards. It acts only inside Playground, and stays in the site.
 
 ### Language
 

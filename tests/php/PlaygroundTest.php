@@ -387,6 +387,35 @@ class PlaygroundTest extends Test_Case {
 		$this->assertSame( 'WXR', $item( 8, '../by-slug' )['post_content'] );
 	}
 
+	public function test_a_landing_page_opens_from_the_home_page_in_the_playground_cli() {
+		$steps   = Playground\blueprint( 'site.xml', array(), array(), array(), array(), null, '/product/cap/' )['steps'];
+		$landing = array_values( wp_list_filter( $steps, array( 'path' => Playground\LANDING_PLUGIN ) ) );
+
+		$this->assertCount( 1, $landing );
+		$this->assertSame( $landing[0], end( $steps ), 'After the import, as the site\'s own.' );
+		$this->assertStringContainsString( '$landing = \'/product/cap/\';', $landing[0]['data'] );
+		$file = $this->temp_file( $landing[0]['data'] );
+		exec( escapeshellarg( PHP_BINARY ) . ' -l ' . escapeshellarg( $file ), $output, $status ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
+		$this->assertSame( 0, $status, implode( "\n", $output ) );
+
+		$this->assertEmpty( wp_list_filter( Playground\blueprint( 'site.xml' )['steps'], array( 'path' => Playground\LANDING_PLUGIN ) ), 'None for the home page.' );
+		$this->assertSame( '', Playground\landing_plugin_code( "/x'; exit; //\n" ) );
+		$this->assertSame( '', Playground\landing_plugin_code( '//evil.example/' ) );
+		$this->assertStringContainsString( '$landing = \'/it\\\'s/\';', Playground\landing_plugin_code( "/it's/" ), 'Quoted as a PHP literal.' );
+	}
+
+	public function test_the_landing_page_follows_the_blueprint_filter() {
+		$filter = function ( $blueprint ) {
+			$blueprint['landingPage'] = '/wp-admin/';
+			return $blueprint;
+		};
+		add_filter( 'eizport_playground_blueprint', $filter );
+		$steps = Playground\blueprint( 'site.xml', array(), array(), array(), array(), null, '/product/cap/' )['steps'];
+		remove_filter( 'eizport_playground_blueprint', $filter );
+
+		$this->assertStringContainsString( '$landing = \'/wp-admin/\';', end( $steps )['data'] );
+	}
+
 	public function test_media_plugin_code_is_valid_php() {
 		$file = $this->temp_file( Playground\media_plugin_code() );
 		exec( escapeshellarg( PHP_BINARY ) . ' -l ' . escapeshellarg( $file ), $output, $status ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.system_calls_exec
