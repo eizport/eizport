@@ -3,7 +3,8 @@
  * WooCommerce's global product attributes travel with their terms: the
  * export adds each attribute's definition to its terms, and the import
  * creates the attributes the site lacks before the importer handles terms
- * and posts, whatever runs it (REST, wp-admin, WP-CLI).
+ * and posts, whatever runs it (REST, wp-admin, WP-CLI, a Playground .zip's
+ * must-use plugin, without Eizport).
  *
  * Attributes and terms are made inside a transaction rolled back after each
  * test; the taxonomies registered are unregistered.
@@ -289,5 +290,14 @@ class WooCommerceAttributesTest extends Test_Case {
 
 		$this->assertTrue( taxonomy_exists( 'pa_eizfallback' ) );
 		$this->assertSame( 'eizfallback', $this->attribute( 'pa_eizfallback' )->name );
+	}
+
+	public function test_a_playground_zip_creates_attributes_without_eizport() {
+		$code = \Eizport\Playground\media_plugin_code();
+
+		$this->assertStringContainsString( "add_filter( 'wp_import_terms', 'eizport_wc_attributes_from_terms', 5 );", $code );
+		$this->assertStringContainsString( "add_filter( 'wp_import_posts', 'eizport_wc_attributes_from_posts', 5 );", $code );
+		$this->assertStringContainsString( "add_action( 'import_end', 'eizport_wc_refresh_imported_products', 20 );", $code );
+		$this->assertStringNotContainsString( 'Eizport\\Compat', $code, 'Nothing of the plugin itself.' );
 	}
 }
