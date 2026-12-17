@@ -3,7 +3,7 @@ Contributors: eizport, camaleaun
 Donate link: https://eizport.github.io/donate/
 Tags: export, import, wxr, migration, media
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.1.4
 License: GPLv2 or later
@@ -175,6 +175,9 @@ The PHP is in the plugin, readable. The Export and Settings screens' JavaScript 
 6. Every export is kept as a private copy for a while: download it again, open it in Playground or import it.
 
 == Upgrade Notice ==
+
+= 1.1.5 =
+Fixes the Export and Settings screens on WordPress 7.2, where they showed an error instead of the page.
 
 = 1.1.4 =
 Playground .zip: WooCommerce global attributes and their terms are kept on import, and the Playground CLI opens the landing page.

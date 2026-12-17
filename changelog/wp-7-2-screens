@@ -1,0 +1,4 @@
+Significance: patch
+Type: fix
+
+The Export and Settings screens work on WordPress 7.2 again: they showed a blank screen and an error in the console (React error #130) because the data screens used controls WordPress 7.2 no longer shares. Eizport now ships an up-to-date copy of them, and the build refuses code that depends on WordPress private APIs.
