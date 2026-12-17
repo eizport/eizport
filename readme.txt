@@ -5,7 +5,7 @@ Tags: export, import, wxr, migration, media
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -201,6 +201,9 @@ Fixes "As plugin: allow importing again", which wasn't saved, and documents the 
 Initial release.
 
 == Changelog ==
+
+= 1.1.5 =
+* Fixed: The Export and Settings screens work on WordPress 7.2 again: they showed a blank screen and an error in the console (React error #130) because the data screens used controls WordPress 7.2 no longer shares. Eizport now ships an up-to-date copy of them, and the build refuses code that depends on WordPress private APIs.
 
 = 1.1.4 =
 * Fixed: A Playground .zip opened with the Playground CLI goes to its landing page on the first visit, as on playground.wordpress.net (the CLI ignores it and opens the home page).
